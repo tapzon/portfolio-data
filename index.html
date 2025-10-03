@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<title>Portfolio Data | BEN MESSAOUD</title>
+<meta name="description" content="Portfolio data scientist/analyst — projets, notebooks, dashboards et expérimentations reproductibles.">
+<style>
+/* -------------------- RESET & DARK THEME TOKENS -------------------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; scroll-behavior: smooth; }
+:root{
+  --bg: #0a0b0e;
+  --bg-secondary: #111419;
+  --bg-elevated: #1a1d24;
+  --ink: #e8eaed;
+  --ink-secondary: #c9cdd4;
+  --muted: #9aa0a6;
+  --card: #1e2227;
+  --card-hover: #252a31;
+  --accent: #64ffda;        /* turquoise (conservé) */
+  --accent-2: #bb86fc;      /* violet (conservé) */
+  --accent-glow: rgba(100, 255, 218, 0.1);
+  --border: #2d3339;
+  --border-hover: #404752;
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-1: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-2: 0 8px 40px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 30px var(--accent-glow);
+  --gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); /* global (conservé) */
+  --grid-gradient: radial-gradient(circle at 1px 1px, rgba(100, 255, 218, 0.08) 1px, transparent 0);
+
+  /* ---- Nouveau dégradé “blanc métallique” (pour 5 éléments ciblés seulement) ---- */
+  --metal-1: #f6f7f9;
+  --metal-2: #d7dbe2;
+  --metal-gradient: linear-gradient(135deg, var(--metal-1) 0%, var(--metal-2) 100%);
+}
+
+body{
+  margin:0; 
+  background: var(--bg);
+  background-image: var(--grid-gradient);
+  background-size: 40px 40px;
+  color:var(--ink);
+  font: 16px/1.6 'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; 
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a{ color:inherit; text-decoration:none; }
+.container{ width:min(1200px, 92vw); margin-inline:auto; }
+
+/* -------------------- ANIMATED BACKGROUND -------------------- */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.03;
+  background: 
+    radial-gradient(circle at 20% 80%, var(--accent) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, var(--accent-2) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(180deg); }
+}
+
+/* -------------------- HEADER FUTURISTIC -------------------- */
+.header{
+  background: rgba(30, 34, 39, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 20px;
+  position: relative;
+}
+
+.brand__dot{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gradient);        /* conservé */
+  box-shadow: var(--shadow-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.info-badges{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  font-weight: 500;
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.badge:hover{
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* ---- 1) Bouton Contact (header) -> blanc métallique ---- */
+.contact-link{
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  background: var(--metal-gradient);  /* changé */
+  color: var(--bg);                   /* texte sombre sur bouton clair */
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);     /* glow turquoise conservé */
+}
+
+.contact-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(100, 255, 218, 0.3); /* conservé */
+}
+
+/* -------------------- PROJECTS SECTION PREMIUM -------------------- */
+.projects-section{
+  padding: 60px 0 40px 0;
+  position: relative;
+}
+
+/* ---- 2) Titre “Projets sélectionnés” -> blanc métallique ---- */
+.section-title{
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  margin: 0 0 48px;
+  text-align: center;
+  background: var(--metal-gradient);  /* changé */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+/* ---- 3) Mini barre sous le titre -> blanc métallique ---- */
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--metal-gradient);  /* changé */
+  border-radius: 2px;
+}
+
+.projects{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.tile{
+  grid-column: span 4;
+  min-height: 280px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient); /* barrette des tuiles: laissée turquoise/violet (hors périmètre des 5 éléments) */
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.tile:hover{
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-hover);
+  background: var(--card-hover);
+}
+
+.tile:hover::before {
+  transform: scaleX(1);
+}
+
+@media (max-width:1000px){ .tile{ grid-column: span 6; } }
+@media (max-width:640px){ .tile{ grid-column: span 12; } }
+
+.tile .stack{
+  font: 13px/1.3 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--accent);
+  font-weight: 500;
+  padding: 6px 12px;
+  background: var(--accent-glow);
+  border-radius: 6px;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  width: fit-content;
+}
+
+.tile h3{
+  margin: 8px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.tile p{
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.tile .chip{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.tag{
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  transition: all 0.2s ease;
+}
+
+.tag:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* -------------------- BUTTONS PREMIUM -------------------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-row{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* -------------------- CONTACT SECTION FUTURISTIC -------------------- */
+.contact-section {
+  text-align: center;
+  padding: 40px 0 80px 0;
+  background: var(--bg-secondary);
+  margin-top: 0;
+  position: relative;
+}
+
+/* ---- 4) Ligne horizontale (haut de la section contact) -> blanc métallique ---- */
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--metal-gradient);  /* changé */
+}
+
+/* ---- 5) Mot “Contact” (titre de section) -> blanc métallique ---- */
+.contact-section h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 800;
+  margin: 0 0 16px;
+  background: var(--metal-gradient);  /* changé */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-section p {
+  color: var(--muted);
+  margin: 0 0 40px;
+  font-size: 16px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 15px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient); /* conservé */
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+.contact-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+  color: var(--bg);
+}
+
+.contact-btn:hover::before {
+  left: 0;
+}
+
+.contact-btn i,
+.contact-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* -------------------- RESPONSIVE IMPROVEMENTS -------------------- */
+@media (max-width: 768px) {
+  .header__row {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .info-badges {
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .badge {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  .projects-section {
+    padding: 40px 0 20px 0;
+  }
+  
+  .contact-section {
+    padding: 30px 0 60px 0;
+  }
+  
+  .contact-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .tile {
+    padding: 20px;
+    min-height: 240px;
+  }
+}
+
+/* -------------------- SCROLL ANIMATIONS -------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  
+  .tile:nth-child(1) { animation-delay: 0.1s; }
+  .tile:nth-child(2) { animation-delay: 0.2s; }
+  .tile:nth-child(3) { animation-delay: 0.3s; }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- -------------------- ANIMATED BACKGROUND -------------------- -->
+<div class="bg-animation"></div>
+
+<!-- -------------------- HEADER FUTURISTIC -------------------- -->
+<header class="header">
+  <div class="container header__row">
+    <div class="brand">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span>Ben Messaoud — Data Scientist</span>
+    </div>
+    
+    <div class="info-badges">
+      <span class="badge">🔬 Recherche & produits data</span>
+      <span class="badge">📊 Analyses reproductibles</span>
+      <span class="badge">🚀 MLOps light</span>
+    </div>
+    
+    <button class="contact-link" onclick="scrollToContact()">Contact</button>
+  </div>
+</header>
+
+<!-- -------------------- PROJECTS SECTION -------------------- -->
+<section class="projects-section">
+  <div class="container">
+    <h2 class="section-title">Projets sélectionnés</h2>
+    
+    <div class="projects">
+      <!-- Projet 1: Désinformation -->
+      <article class="tile">
+        <div class="stack">Python • FastAPI • LightGBM • SHAP</div>
+        <h3>Propagation de désinformation — détection & séquençage</h3>
+        <p>Collecte (API + scrape), features temporelles, modèle supervisé, interprétabilité, et mini-API d'inférence.</p>
+        <div class="chip">
+          <span class="tag">Notebook</span>
+          <span class="tag">API</span>
+          <span class="tag">Dashboard</span>
+          <span class="tag">ML</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="#" onclick="alert('Lien GitHub projet désinformation'); return false;">GitHub →</a>
+          <a class="btn" href="#" onclick="alert('Lien démo'); return false;">Démo →</a>
+        </div>
+      </article>
+
+      <!-- Projet 2: Churn MLOps -->
+      <article class="tile">
+        <div class="stack">Python • scikit-learn • Airflow</div>
+        <h3>Churn prédictif MLOps light</h3>
+        <p>Pipeline d'entraînement planifié, suivi d'expériences, seuils d'alerte et rapport automatique.</p>
+        <div class="chip">
+          <span class="tag">Pipeline</span>
+          <span class="tag">ML</span>
+          <span class="tag">Monitoring</span>
+          <span class="tag">MLOps</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="#" onclick="alert('Lien GitHub churn MLOps'); return false;">GitHub →</a>
+          <a class="btn" href="#" onclick="alert('Lien dashboard'); return false;">Dashboard →</a>
+        </div>
+      </article>
+
+      <!-- Projet 3: Country Game Simulator -->
+      <article class="tile">
+        <div class="stack">Streamlit • SQL • Simulation</div>
+        <h3>Country Game Simulator</h3>
+        <p>Application Streamlit simulant les choix économiques d'un pays, avec comparaison aux données réelles 2020-2024.</p>
+        <div class="chip">
+          <span class="tag">Game Dev</span>
+          <span class="tag">Simulation</span>
+          <span class="tag">Interactive</span>
+          <span class="tag">Events</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="#" onclick="alert('Lien vers le jeu'); return false;">Jouer →</a>
+          <a class="btn" href="#" onclick="alert('Lien GitHub game'); return false;">Code →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- -------------------- CONTACT SECTION FUTURISTIC -------------------- -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <h2>Contact</h2>
+    <p>Discutons d'un besoin data ou d'un test technique. Je réponds rapidement.</p>
+    <div class="contact-links">
+      <a class="contact-btn" href="mailto:contact@example.com">
+        <i class="fa-solid fa-envelope"></i> <span>Email</span>
+      </a>
+      <a class="contact-btn" href="https://www.linkedin.com/in/ton-profil/" target="_blank">
+        <i class="fa-brands fa-linkedin"></i> <span>LinkedIn</span>
+      </a>
+      <a class="contact-btn" href="https://github.com/ton-profil" target="_blank">
+        <i class="fa-brands fa-github"></i> <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function scrollToContact() {
+    document.getElementById('contact')?.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+</script>
+</body>
+</html>
